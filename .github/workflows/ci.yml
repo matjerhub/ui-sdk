@@ -15,7 +15,7 @@ env:
 
 jobs:
   build-and-test:
-    runs-on: self-hosted
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     steps:
       - name: Configure runner cache
         run: |
@@ -57,7 +57,7 @@ jobs:
   publish:
     needs: build-and-test
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: self-hosted
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     concurrency:
       group: npm-publish-${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: false
